@@ -101,7 +101,7 @@ export const STOTRAMS_INDEX = [
     deityEmoji: '👣',
     deityIcon: '',
     description: {
-      en: 'Eight-verse hymn to Goddess Lakshmi, Namastute Mahamaye, for wealth, prosperity and good fortune',
+      en: 'Eight-verse hymn to Goddess Lakshmi, Namastute Mahamaye, recited as a prayer for her blessings',
       hi: 'देवी लक्ष्मी की आठ श्लोक स्तुति, नमस्तेऽस्तु महामाये',
       od: 'ଦେବୀ ଲକ୍ଷ୍ମୀଙ୍କ ଅଷ୍ଟ ଶ୍ଲୋକ ସ୍ତୁତି',
       te: 'లక్ష్మీ దేవి అష్టక స్తోత్రం',
@@ -196,7 +196,7 @@ export const STOTRAMS_INDEX = [
     deityEmoji: '🪐',
     deityIcon: '',
     description: {
-      en: 'Prayers to all nine planets (Navagraha), Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu and Ketu, to remove malefic effects and bring peace and prosperity',
+      en: 'Prayers to all nine planets (Navagraha), Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu and Ketu, recited in devotional tradition',
       hi: 'नौ ग्रहों (नवग्रह) की स्तुति, ग्रह दोष दूर कर सुख-समृद्धि देती है',
       od: 'ନଅ ଗ୍ରହ (ନବ ଗ୍ରହ) ଙ୍କ ସ୍ତୁତି',
       te: 'తొమ్మిది గ్రహాలు (నవగ్రహ) స్తోత్రం',
@@ -301,7 +301,7 @@ export const STOTRAMS_INDEX = [
     deityEmoji: '🪈',
     deityIcon: '',
     description: {
-      en: 'The powerful Krishna mantra, Om Krishnaya Vasudevaya Haraye Paramatmane, destroyer of sorrows, grants peace, prosperity, divine protection and moksha',
+      en: 'The Krishna mantra, Om Krishnaya Vasudevaya Haraye Paramatmane, a salutation to Krishna as the Supreme Self',
       hi: 'शक्तिशाली कृष्ण मंत्र, ॐ कृष्णाय वासुदेवाय हरये परमात्मने, दुखों का नाश करता है',
       od: 'ଶକ୍ତିଶାଳୀ କୃଷ୍ଣ ମନ୍ତ୍ର, ଓଁ କୃଷ୍ଣାୟ ବାସୁଦେବାୟ ହରୟେ ପରମାତ୍ମନେ',
       te: 'శక్తివంతమైన కృష్ణ మంత్రం, ఓం కృష్ణాయ వాసుదేవాయ హరయే పరమాత్మనే',
@@ -325,7 +325,7 @@ export const STOTRAMS_INDEX = [
     deityEmoji: '🔱',
     deityIcon: '',
     description: {
-      en: 'The Maha Mrityunjaya (Tryambaka) Mantra from Rigveda 7.59.12, Om Tryambakam Yajamahe, a Vedic prayer to Shiva for protection, health and freedom from fear',
+      en: 'The Maha Mrityunjaya (Tryambaka) Mantra from Rigveda 7.59.12, Om Tryambakam Yajamahe, a Vedic prayer to Shiva, traditionally recited for protection and freedom from fear',
       hi: 'ऋग्वेद 7.59.12 का महामृत्युंजय (त्र्यम्बक) मंत्र, ॐ त्र्यम्बकं यजामहे, शिव की उपासना का वैदिक मंत्र',
       od: 'ଋଗ୍ବେଦ ୭.୫୯.୧୨ ର ମହାମୃତ୍ୟୁଞ୍ଜୟ (ତ୍ର୍ୟମ୍ବକ) ମନ୍ତ୍ର, ଓଁ ତ୍ର୍ୟମ୍ବକଂ ଯଜାମହେ, ଶିବଙ୍କ ବୈଦିକ ମନ୍ତ୍ର',
       te: 'ఋగ్వేదం 7.59.12 లోని మహా మృత్యుంజయ (త్ర్యంబక) మంత్రం, ఓం త్ర్యంబకం యజామహే, శివుని వైదిక మంత్రం',

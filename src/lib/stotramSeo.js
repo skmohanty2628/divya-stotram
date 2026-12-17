@@ -45,7 +45,7 @@ const SEO_COPY = {
   'mahalakshmi-ashtakam': {
     title: 'Mahalakshmi Ashtakam in English, Hindi, Odia & Telugu | Namaste Astu Mahamaye',
     description:
-      'Read Mahalakshmi Ashtakam (Namaste Astu Mahamaye) in English, Hindi, Odia and Telugu with meaning. Powerful 8-verse Lakshmi prayer for wealth, prosperity and good fortune, recited on Fridays and during Lakshmi Puja.',
+      'Read Mahalakshmi Ashtakam (Namaste Astu Mahamaye) in English, Hindi, Odia and Telugu with meaning. An 8-verse prayer to Goddess Lakshmi, recited on Fridays and during Lakshmi Puja, with benefits and FAQs.',
   },
   'ram-raksha-stotram': {
     title: 'Ram Raksha Stotra Lyrics in English with Meaning | Hindi, Odia, Telugu',
@@ -60,7 +60,7 @@ const SEO_COPY = {
   'navagraha-stotram': {
     title: 'Navagraha Stotram in English, Hindi, Odia & Telugu with Meaning',
     description:
-      'Read Navagraha Stotram, prayers to all nine planets, in English, Hindi, Odia and Telugu with devotional meaning. Removes malefic planetary effects with benefits and FAQs.',
+      'Read Navagraha Stotram, prayers to all nine planets, in English, Hindi, Odia and Telugu with devotional meaning. With benefits and FAQs, presented as devotional tradition and not astrological advice.',
   },
   'shiv-chalisa': {
     title: 'Shiv Chalisa in English, Hindi, Odia & Telugu with Meaning',
@@ -70,7 +70,7 @@ const SEO_COPY = {
   'krishna-vasudevaya-mantra': {
     title: 'Om Krishnaya Vasudevaya Mantra | Krishna Mantra with Meaning',
     description:
-      'Read Om Krishnaya Vasudevaya Haraye Paramatmane mantra in English, Hindi, Odia & Telugu. Powerful Krishna mantra that destroys sorrow, brings peace and divine protection.',
+      'Read Om Krishnaya Vasudevaya Haraye Paramatmane mantra in English, Hindi, Odia & Telugu. A Krishna mantra of salutation, with meaning, benefits and FAQs.',
   },
   'bajrang-baan': {
     title: 'Bajrang Baan Lyrics in English with Meaning | Hindi, Odia, Telugu',

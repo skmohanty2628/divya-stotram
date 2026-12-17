@@ -91,7 +91,7 @@ export default function TemplePageView({ slug }) {
     inLanguage: 'en',
     datePublished: TEMPLES_UPDATED,
     dateModified: TEMPLES_UPDATED,
-    author: { '@type': 'Organization', name: `${SITE_NAME} Editorial Team`, url: `${SITE_URL}/about` },
+    author: { '@type': 'Person', name: 'Subham Mohanty', url: `${SITE_URL}/about` },
     publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/android-chrome-512x512.png` } },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   };
@@ -144,7 +144,7 @@ export default function TemplePageView({ slug }) {
           <h1 className="font-cinzel text-3xl font-bold leading-tight text-[#8b1a00] md:text-5xl">{t.h1}</h1>
           <p className="mt-5 font-garamond text-xl leading-relaxed text-[#3d1a00]/85">{t.intro}</p>
           <p className="mt-5 font-cinzel-reg text-[10px] uppercase tracking-[2px] text-[#3d1a00]/50">
-            By the Divya Stotram editorial team · Updated {TEMPLES_UPDATED} · {mins} min read ·{' '}
+            By Subham Mohanty · Updated {TEMPLES_UPDATED} · {mins} min read ·{' '}
             <Link href="/editorial-policy" className="underline decoration-[#c9922a]/50">How we write</Link>
           </p>
           <div className="mt-5"><ShareBar url={url} title={t.h1} label="Share this guide" /></div>

@@ -68,7 +68,7 @@ export default function GuidePageView({ slug }) {
     inLanguage: 'en',
     datePublished: '2026-04-08',
     dateModified: GUIDES_UPDATED,
-    author: { '@type': 'Organization', name: `${SITE_NAME} Editorial Team`, url: `${SITE_URL}/about` },
+    author: { '@type': 'Person', name: 'Subham Mohanty', url: `${SITE_URL}/about` },
     publisher: {
       '@type': 'Organization',
       name: SITE_NAME,

@@ -1,6 +1,6 @@
 export const SITE_URL = 'https://divyastotram.com';
 export const SITE_NAME = 'Divya Stotram';
-export const CONTENT_UPDATED = '2026-10-17';
+export const CONTENT_UPDATED = '2026-12-17';
 export const CONTACT_EMAIL = 'contactdivyastotram@gmail.com';
 
 // Internal language codes are kept as en / hi / od / te because verse data uses them.

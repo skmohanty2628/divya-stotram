@@ -46,7 +46,7 @@ export function FaqList({ faqs }) {
 export function ByLine() {
   return (
     <p className="font-cinzel-reg text-[10px] uppercase tracking-[2px] text-[#3d1a00]/50">
-      By the Divya Stotram editorial team · Last reviewed {CONTENT_UPDATED} ·{' '}
+      By Subham Mohanty · Last reviewed {CONTENT_UPDATED} ·{' '}
       <Link href="/editorial-policy" className="underline decoration-[#c9922a]/50 hover:text-[#8b1a00]">
         How we write
       </Link>
@@ -54,11 +54,87 @@ export function ByLine() {
   );
 }
 
+const L10N = {
+  hi: {
+    about: 'इस स्तोत्र के बारे में',
+    meaning: 'अर्थ और भाव',
+    when: 'पाठ का उचित समय',
+    verses: 'श्लोक',
+    jump: 'यहाँ जाएँ',
+    full: 'पूरा लेख, लाभ और सामान्य प्रश्न अंग्रेज़ी में उपलब्ध हैं।',
+    readFull: 'अंग्रेज़ी में पूरा लेख पढ़ें',
+    disclaimer: 'यह जानकारी परंपरा और भक्ति पर आधारित है। यह चिकित्सा, कानूनी या वित्तीय सलाह नहीं है और किसी परिणाम का वादा नहीं करती।',
+  },
+  od: {
+    about: 'ଏହି ସ୍ତୋତ୍ର ବିଷୟରେ',
+    meaning: 'ଅର୍ଥ ଓ ଭାବ',
+    when: 'ପାଠର ଉପଯୁକ୍ତ ସମୟ',
+    verses: 'ଶ୍ଳୋକ',
+    jump: 'ଏଠାକୁ ଯାଆନ୍ତୁ',
+    full: 'ପୂର୍ଣ୍ଣ ଲେଖା, ଲାଭ ଓ ସାଧାରଣ ପ୍ରଶ୍ନ ଇଂରାଜୀରେ ଉପଲବ୍ଧ।',
+    readFull: 'ଇଂରାଜୀରେ ପୂର୍ଣ୍ଣ ଲେଖା ପଢ଼ନ୍ତୁ',
+    disclaimer: 'ଏହି ସୂଚନା ପରମ୍ପରା ଓ ଭକ୍ତି ଉପରେ ଆଧାରିତ। ଏହା ଚିକିତ୍ସା, ଆଇନ ବା ଆର୍ଥିକ ପରାମର୍ଶ ନୁହେଁ ଏବଂ କୌଣସି ଫଳର ପ୍ରତିଶ୍ରୁତି ଦିଏ ନାହିଁ।',
+  },
+  te: {
+    about: 'ఈ స్తోత్రం గురించి',
+    meaning: 'అర్థం మరియు భావం',
+    when: 'పఠించడానికి తగిన సమయం',
+    verses: 'శ్లోకాలు',
+    jump: 'ఇక్కడికి వెళ్ళండి',
+    full: 'పూర్తి వ్యాసం, ప్రయోజనాలు, సాధారణ ప్రశ్నలు ఆంగ్లంలో ఉన్నాయి.',
+    readFull: 'ఆంగ్లంలో పూర్తి వ్యాసం చదవండి',
+    disclaimer: 'ఈ సమాచారం సంప్రదాయం మరియు భక్తిపై ఆధారపడింది. ఇది వైద్య, న్యాయ లేదా ఆర్థిక సలహా కాదు, ఏ ఫలితానికీ హామీ ఇవ్వదు.',
+  },
+};
+
 // Content shown above the verses: overview, quick facts and a jump menu.
-export function StotramTop({ meta, content, langCode = 'en' }) {
+export function StotramTop({ meta, content, langCode = 'en', intro = null }) {
   const nativeTitle = langCode !== 'en' ? meta.title?.[langCode] : null;
   const nativeDesc = langCode !== 'en' ? meta.description?.[langCode] : null;
   const quick = content.article?.quick || [];
+  const L = langCode !== 'en' && intro ? L10N[langCode] : null;
+  if (L) {
+    return (
+      <>
+        <div className="mb-3">
+          <ByLine />
+        </div>
+        <Card title={nativeTitle}>
+          <Prose>
+            <p className="text-xl">{nativeDesc}</p>
+          </Prose>
+        </Card>
+        <Card title={L.about}>
+          <Prose>
+            <p>{intro.about}</p>
+          </Prose>
+        </Card>
+        <Card title={L.meaning} tone="cream">
+          <Prose>
+            <p>{intro.meaning}</p>
+          </Prose>
+        </Card>
+        <nav
+          aria-label={L.jump}
+          className="mt-8 flex flex-wrap items-center gap-2 font-cinzel-reg text-[11px] uppercase tracking-[1.5px]"
+        >
+          <span className="text-[#8a5f00]">{L.jump}</span>
+          {[
+            ['#verses', L.verses],
+            ['#when', L.when],
+          ].map(([href, label]) => (
+            <a
+              key={href}
+              href={href}
+              className="rounded-full border border-[#c9922a]/30 bg-white px-3 py-1.5 text-[#8b1a00] transition-colors hover:border-[#c9922a] hover:bg-[#fff1d1]"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      </>
+    );
+  }
   return (
     <>
       <div className="mb-3">
@@ -122,8 +198,34 @@ export function StotramTop({ meta, content, langCode = 'en' }) {
 }
 
 // Content shown below the verses.
-export function StotramBody({ meta, content, guides }) {
+export function StotramBody({ meta, content, guides, langCode = 'en', intro = null }) {
   const article = content.article;
+  const L = langCode !== 'en' && intro ? L10N[langCode] : null;
+  if (L) {
+    return (
+      <>
+        <AdSlot slot={process.env.NEXT_PUBLIC_AD_SLOT_IN_ARTICLE} />
+        {intro.bestTime && (
+          <Card id="when" title={L.when}>
+            <Prose>
+              <p>{intro.bestTime}</p>
+              <p className="rounded-xl bg-[#fffaf1] p-4 text-base text-[#3d1a00]/80">{L.disclaimer}</p>
+            </Prose>
+          </Card>
+        )}
+        <Card tone="cream">
+          <Prose>
+            <p>{L.full}</p>
+            <p>
+              <Link href={`/${meta.slug}`}>{L.readFull}</Link>{' '}
+              <span lang="en">({meta.title.en})</span>
+            </p>
+          </Prose>
+        </Card>
+        <ReadNext guides={guides} />
+      </>
+    );
+  }
   return (
     <>
       <AdSlot slot={process.env.NEXT_PUBLIC_AD_SLOT_IN_ARTICLE} />
@@ -199,6 +301,14 @@ export function StotramBody({ meta, content, guides }) {
         </Card>
       )}
 
+      <ReadNext guides={guides} />
+    </>
+  );
+}
+
+function ReadNext({ guides }) {
+  return (
+    <>
       {!!guides?.length && (
         <section className="mt-10">
           <h2 className="mb-4 font-cinzel text-xl font-bold text-[#8b1a00] sm:text-2xl">Read next</h2>

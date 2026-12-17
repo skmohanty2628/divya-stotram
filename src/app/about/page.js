@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import SiteShell from '@/components/SiteShell';
 import JsonLd from '@/components/JsonLd';
 import { Prose } from '@/components/StotramSections';
@@ -43,8 +44,22 @@ export default function AboutPage() {
               glossary of the harder words and, for some prayers, audio.
             </p>
             <h2>Who is behind this site</h2>
+            <figure className="my-6">
+              <Image
+                src="/subham-mohanty-kedarnath.jpg"
+                alt="Subham Mohanty, founder of Divya Stotram, at the Kedarnath temple in May 2022"
+                width={640}
+                height={680}
+                className="mx-auto h-auto w-full max-w-xs rounded-lg"
+              />
+              <figcaption className="mt-2 text-center text-sm">Me at Kedarnath, May 2022.</figcaption>
+            </figure>
             <p>
-              It is just me. I build the site, prepare and check the texts, transliterations and guides, and read every
+              I have chanted since childhood. The prayers I turn to most are the Hanuman Chalisa, Shiva mantras and the
+              Shiva Tandava Stotram, Jagannath prayers, and the Gayatri and Durga mantras.
+            </p>
+            <p>
+              It is just me. I build the site, review the texts, transliterations and guides, and read every
               message that comes in. By training I work in data and analytics, so I carry the same habit into this
               project: check the source, check it again, and do not publish what I cannot back up. You can write to me
               at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
@@ -66,17 +81,16 @@ export default function AboutPage() {
             </p>
             <h2>How a page is made</h2>
             <p>
-              Each stotram begins with the Sanskrit or Hindi text. I compare it against more than one printed or
-              published edition and fix the small slips that creep in, such as a wrong vowel length or a word split in
-              the wrong place. The Vishnu Sahasranamam page is a good example. I checked it line by line against several
-              editions, and compared its 108 verses of the thousand names with a volunteer-proofread edition. After the
-              text is settled, I add the transliteration, the meaning, a short note on the background of the prayer, a
-              glossary and a few frequently asked questions.
+              I use AI tools to help draft and translate the material on this site, including the meanings, the
+              background notes, the guides and the Hindi, Odia and Telugu text. I then read and review what goes live,
+              and I keep the verses themselves as they appear in common printed and published versions. AI can make
+              mistakes, especially in Odia and Telugu, so I may still miss errors. If you find one, please write to me
+              and I will correct it.
             </p>
             <p>
-              The meanings are written in my own words rather than copied from another site, and I try to stay close to
-              what the verse actually says. When a verse can be read in more than one way, I give the common reading and
-              mention that others exist.
+              Each stotram page has the verses, a transliteration, a meaning in plain language, a short note on the
+              background of the prayer, a glossary and a few frequently asked questions. When a verse can be read in
+              more than one way, the page gives the common reading and says that others exist.
             </p>
             <h2>What you will not find here</h2>
             <p>

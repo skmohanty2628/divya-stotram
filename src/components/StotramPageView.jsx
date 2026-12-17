@@ -4,6 +4,7 @@ import { StotramTop, StotramBody } from '@/components/StotramSections';
 import { getMeta, getStotramSeo } from '@/lib/stotramSeo';
 import { getStotramContent, getGuidesForStotram } from '@/lib/stotramContent';
 import { VERSE_DATA } from '@/lib/verseData';
+import { getLocalizedIntro } from '@/lib/localizedIntro';
 import { LANG_BY_CODE, SITE_URL, SITE_NAME, CONTENT_UPDATED, stotramUrl } from '@/lib/site';
 
 export default function StotramPageView({ slug, langCode = 'en' }) {
@@ -16,6 +17,7 @@ export default function StotramPageView({ slug, langCode = 'en' }) {
   const verseData = VERSE_DATA[slug] || null;
   const url = stotramUrl(slug, langCode);
   const lang = LANG_BY_CODE[langCode];
+  const intro = langCode !== 'en' ? getLocalizedIntro(slug, langCode) : null;
 
   const article = {
     '@context': 'https://schema.org',
@@ -27,7 +29,7 @@ export default function StotramPageView({ slug, langCode = 'en' }) {
     image: `${SITE_URL}/og/${slug}`,
     datePublished: '2026-04-08',
     dateModified: CONTENT_UPDATED,
-    author: { '@type': 'Organization', name: `${SITE_NAME} Editorial Team`, url: `${SITE_URL}/about` },
+    author: { '@type': 'Person', name: 'Subham Mohanty', url: `${SITE_URL}/about` },
     publisher: {
       '@type': 'Organization',
       name: SITE_NAME,
@@ -48,7 +50,7 @@ export default function StotramPageView({ slug, langCode = 'en' }) {
     ],
   };
 
-  const faq = content.faqs.length
+  const faq = content.faqs.length && !intro
     ? {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
@@ -69,9 +71,9 @@ export default function StotramPageView({ slug, langCode = 'en' }) {
         meta={meta}
         verseData={verseData}
         htmlLang={lang.htmlLang}
-        top={<StotramTop meta={meta} content={content} langCode={langCode} />}
+        top={<StotramTop meta={meta} content={content} langCode={langCode} intro={intro} />}
       >
-        <StotramBody meta={meta} content={content} guides={guides} />
+        <StotramBody meta={meta} content={content} guides={guides} langCode={langCode} intro={intro} />
       </StotramClientPage>
     </>
   );

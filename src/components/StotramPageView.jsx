@@ -4,7 +4,7 @@ import { StotramTop, StotramBody } from '@/components/StotramSections';
 import { getMeta, getStotramSeo } from '@/lib/stotramSeo';
 import { getStotramContent, getGuidesForStotram } from '@/lib/stotramContent';
 import { VERSE_DATA } from '@/lib/verseData';
-import { getLocalizedIntro } from '@/lib/localizedIntro';
+import { getLocalizedIntro, getLocalizedFaqs } from '@/lib/localizedIntro';
 import { LANG_BY_CODE, SITE_URL, SITE_NAME, CONTENT_UPDATED, stotramUrl } from '@/lib/site';
 
 export default function StotramPageView({ slug, langCode = 'en' }) {
@@ -18,6 +18,7 @@ export default function StotramPageView({ slug, langCode = 'en' }) {
   const url = stotramUrl(slug, langCode);
   const lang = LANG_BY_CODE[langCode];
   const intro = langCode !== 'en' ? getLocalizedIntro(slug, langCode) : null;
+  const localFaqs = intro ? getLocalizedFaqs(slug, langCode) : null;
 
   const article = {
     '@context': 'https://schema.org',
@@ -73,7 +74,7 @@ export default function StotramPageView({ slug, langCode = 'en' }) {
         htmlLang={lang.htmlLang}
         top={<StotramTop meta={meta} content={content} langCode={langCode} intro={intro} />}
       >
-        <StotramBody meta={meta} content={content} guides={guides} langCode={langCode} intro={intro} />
+        <StotramBody meta={meta} content={content} guides={guides} langCode={langCode} intro={intro} faqs={localFaqs} />
       </StotramClientPage>
     </>
   );

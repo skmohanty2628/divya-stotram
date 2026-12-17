@@ -87,6 +87,10 @@ const L10N = {
   },
 };
 
+L10N.hi.faq = 'सामान्य प्रश्न';
+L10N.od.faq = 'ସାଧାରଣ ପ୍ରଶ୍ନ';
+L10N.te.faq = 'తరచుగా అడిగే ప్రశ్నలు';
+
 // Content shown above the verses: overview, quick facts and a jump menu.
 export function StotramTop({ meta, content, langCode = 'en', intro = null }) {
   const nativeTitle = langCode !== 'en' ? meta.title?.[langCode] : null;
@@ -198,7 +202,7 @@ export function StotramTop({ meta, content, langCode = 'en', intro = null }) {
 }
 
 // Content shown below the verses.
-export function StotramBody({ meta, content, guides, langCode = 'en', intro = null }) {
+export function StotramBody({ meta, content, guides, langCode = 'en', intro = null, faqs = null }) {
   const article = content.article;
   const L = langCode !== 'en' && intro ? L10N[langCode] : null;
   if (L) {
@@ -211,6 +215,11 @@ export function StotramBody({ meta, content, guides, langCode = 'en', intro = nu
               <p>{intro.bestTime}</p>
               <p className="rounded-xl bg-[#fffaf1] p-4 text-base text-[#3d1a00]/80">{L.disclaimer}</p>
             </Prose>
+          </Card>
+        )}
+        {!!faqs?.length && (
+          <Card id="faq" title={L.faq}>
+            <FaqList faqs={faqs} />
           </Card>
         )}
         <Card tone="cream">

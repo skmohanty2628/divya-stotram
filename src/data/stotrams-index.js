@@ -6,7 +6,7 @@ export const STOTRAMS_INDEX = [
     deityEmoji: '🦧',
     deityIcon: '',
     description: {
-      en: 'The 40-verse hymn composed by Tulsidas in praise of Lord Hanuman, Jai Hanuman Gyan Gun Sagar. Most popular Hindu prayer for strength, courage and protection',
+      en: 'The hymn of 40 chaupais composed by Tulsidas in praise of Lord Hanuman, Jai Hanuman Gyan Gun Sagar. Most popular Hindu prayer for strength, courage and protection',
       hi: 'तुलसीदास द्वारा रचित हनुमान जी की महिमा का 40 चौपाइयों वाला स्तोत्र, जय हनुमान ज्ञान गुन सागर',
       od: 'ତୁଳସୀଦାସଙ୍କ ରଚିତ ହନୁମାନଙ୍କ ୪୦ ଚୌପାଇଁ',
       te: 'తులసీదాస్ రచించిన హనుమంతుని 40 చౌపాయిల స్తోత్రం',
@@ -234,7 +234,7 @@ export const STOTRAMS_INDEX = [
     deityEmoji: '🔱',
     deityIcon: '',
     description: {
-      en: 'The 40-verse devotional hymn praising Lord Shiva, Mahadeva, Bholenath, Neelkantha. Jai Girijapati Deen Dayala, grants health, removes obstacles and bestows moksha',
+      en: 'The devotional hymn of 40 chaupais praising Lord Shiva, Mahadeva, Bholenath, Neelkantha. Jai Girijapati Deen Dayala, a prayer for his grace and protection',
       hi: 'भगवान शिव, महादेव, भोलेनाथ, नीलकंठ की स्तुति में रचित 40 चौपाई, जय गिरिजापति दीनदयाला',
       od: 'ଭଗବାନ ଶିବ, ମହାଦେବ, ଭୋଳ ନାଥ, ନୀଳ କଣ୍ଠ ଙ୍କ ସ୍ତୁତି',
       te: 'భగవాన్ శివుడిని స్తుతించే 40 చరణాల స్తోత్రం',

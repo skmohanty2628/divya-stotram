@@ -3,7 +3,7 @@ export const STOTRAM_INFO = {
   // ── EXISTING 8 (unchanged - kept exactly as original) ──────────────────────
 
   'hanuman-chalisa': {
-    what: `Hanuman Chalisa is one of the most loved and widely recited Hindu devotional hymns dedicated to Lord Hanuman. Composed by the saint-poet Goswami Tulsidas, it contains 40 verses praising Hanuman ji's strength, wisdom, devotion, and divine power. Devotees chant it to seek protection, inner strength, peace of mind, and relief from fear and negativity.`,
+    what: `Hanuman Chalisa is one of the most loved and widely recited Hindu devotional hymns dedicated to Lord Hanuman. Composed by the saint-poet Goswami Tulsidas, it contains 40 chaupais (43 verses counting the opening and closing dohas) praising Hanuman ji's strength, wisdom, devotion, and divine power. Devotees chant it to seek protection, inner strength, peace of mind, and relief from fear and negativity.`,
     meaning: `Hanuman Chalisa praises Lord Hanuman as the symbol of strength, devotion, wisdom, and fearlessness. It reminds devotees that true power comes with humility, discipline, and complete surrender to God. The verses describe Hanuman ji as the loyal servant of Lord Rama who can remove difficulties and protect devotees from danger.`,
     benefits: [
       'Helps reduce fear, anxiety, and negative thoughts',
@@ -265,7 +265,7 @@ export const STOTRAM_INFO = {
   },
 
   'shiv-chalisa': {
-    what: `Shiv Chalisa is a 40-verse (chalisa = forty) devotional hymn dedicated to Lord Shiva, the supreme deity of Shaivism, known as Mahadeva (Great God), Bholenath (the innocent, easily pleased one), Neelkantha (blue-throated), Mahakala (lord of time), and Nataraja (lord of cosmic dance). The Shiv Chalisa praises his divine attributes, his sacred family (Parvati, Ganesha, Kartikeya), and his role as the destroyer and transformer in the Holy Trinity (Brahma-Vishnu-Shiva).`,
+    what: `Shiv Chalisa is a devotional hymn of 40 chaupais (chalisa = forty; 42 verses counting the opening dohas) dedicated to Lord Shiva, the supreme deity of Shaivism, known as Mahadeva (Great God), Bholenath (the innocent, easily pleased one), Neelkantha (blue-throated), Mahakala (lord of time), and Nataraja (lord of cosmic dance). The Shiv Chalisa praises his divine attributes, his sacred family (Parvati, Ganesha, Kartikeya), and his role as the destroyer and transformer in the Holy Trinity (Brahma-Vishnu-Shiva).`,
     meaning: `Shiv Chalisa describes Lord Shiva's divine form in beautiful devotional poetry, the crescent moon in his matted hair (Jata), the sacred Ganga flowing from his locks, snakes as ornaments (Nagabharana), the trident (Trishul), the damaru (drum), sacred ash (Vibhuti) smeared on his body, the third eye (Trinetra), and his tiger skin seat. It narrates his compassion, his blessings to devotees, and assures that regular recitation grants all desires and ultimately moksha.`,
     benefits: [
       'Traditionally recited as a prayer for wellbeing, alongside proper medical care',
@@ -278,11 +278,11 @@ export const STOTRAM_INFO = {
     ],
     bestTime: `Monday is Lord Shiva's sacred day. Reciting Shiv Chalisa on Monday mornings after bathing, with Bilva (Bel) leaves and white flowers offered to the Shivling, is most auspicious. The entire month of Shravan (July-August) is dedicated to Shiva, daily Shiv Chalisa during this month brings immense blessings. Maha Shivratri is the supreme occasion, staying awake all night chanting Shiv Chalisa grants liberation.`,
     faqs: [
-      { q: 'What is Shiv Chalisa?', a: 'Shiv Chalisa is a 40-verse devotional hymn praising Lord Shiva\'s divine form, attributes, and deeds, written in simple Hindi verse for easy recitation by all devotees.' },
+      { q: 'What is Shiv Chalisa?', a: 'Shiv Chalisa is a devotional hymn of 40 chaupais praising Lord Shiva\'s divine form, attributes, and deeds, written in simple Hindi verse for easy recitation by all devotees.' },
       { q: 'How many times should Shiv Chalisa be read?', a: 'Once daily brings regular blessings. On Mondays and Maha Shivratri, reciting 5 or 11 times is especially powerful. During the Shravan month, daily recitation is highly recommended.' },
       { q: 'What is the best day to read Shiv Chalisa?', a: 'Monday (Somvar) is Lord Shiva\'s dedicated day. The Shravan month (July-August) and Maha Shivratri are the most auspicious times for maximum blessings.' },
       { q: 'Can women read Shiv Chalisa?', a: 'Yes. Shiv Chalisa is open to all devotees regardless of gender. Lord Shiva as Ardhanarishvara (half man, half woman) represents the equality of all beings before the divine.' },
-      { q: 'What is the difference between Shiv Chalisa and Om Namah Shivaya?', a: 'Om Namah Shivaya is the Panchakshara, a 5-syllable seed mantra for daily constant chanting. Shiv Chalisa is a longer 40-verse hymn describing Shiva\'s glory in detail, recited during formal worship sessions.' },
+      { q: 'What is the difference between Shiv Chalisa and Om Namah Shivaya?', a: 'Om Namah Shivaya is the Panchakshara, a 5-syllable seed mantra for daily constant chanting. Shiv Chalisa is a longer hymn of 40 chaupais describing Shiva\'s glory in detail, recited during formal worship sessions.' },
     ],
   },
 };

@@ -65,7 +65,7 @@ const SEO_COPY = {
   'shiv-chalisa': {
     title: 'Shiv Chalisa in English, Hindi, Odia & Telugu with Meaning',
     description:
-      'Read Shiv Chalisa, 40 verses praising Lord Shiva, in English, Hindi, Odia and Telugu with meaning. Jai Girijapati Deen Dayala, lyrics, benefits and FAQs.',
+      'Read Shiv Chalisa, 40 chaupais praising Lord Shiva, in English, Hindi, Odia and Telugu with meaning. Jai Girijapati Deen Dayala, lyrics, benefits and FAQs.',
   },
   'krishna-vasudevaya-mantra': {
     title: 'Om Krishnaya Vasudevaya Mantra | Krishna Mantra with Meaning',

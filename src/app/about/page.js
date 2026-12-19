@@ -39,9 +39,10 @@ export default function AboutPage() {
             </p>
             <p>
               Today the site has {STOTRAMS_INDEX.length} stotrams and mantras, each in English, Hindi, Odia and Telugu,
-              along with {GUIDES.length} guides on how, when and why people chant. Every stotram page gives you the
-              verses, a transliteration, a meaning in plain language, a short article on where the prayer comes from, a
-              glossary of the harder words and, for some prayers, audio.
+              along with {GUIDES.length} guides on how, when and why people chant. Each prayer has a reading in four scripts.
+              The English edition includes background notes and transliteration. The other editions introduce the prayer
+              in the selected language. Meanings are summaries. The Odia and Telugu summaries for the opening and closing portions of Vishnu Sahasranamam were translated from the English notes with AI assistance and await independent language review.
+              Selected prayers also have audio.
             </p>
             <h2>Who is behind this site</h2>
             <figure className="my-6">

@@ -1,4 +1,4 @@
-import { Resend } from 'resend';
+import { Resend } from '@/lib/resendClient';
 import { NextResponse } from 'next/server';
 import { clientIp, rateLimit } from '@/lib/rateLimit';
 
@@ -43,7 +43,7 @@ export async function POST(request) {
 
     // Send email using Resend
     const resend = new Resend(process.env.RESEND_API_KEY);
-    const data = await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from: 'Divya Stotram Contact <onboarding@resend.dev>',
       to: 'contactdivyastotram@gmail.com',
       replyTo: email,
@@ -90,8 +90,7 @@ export async function POST(request) {
       `,
     });
 
-    console.log('✅ Email sent successfully:', data.id);
-
+    if (error) throw new Error('Mail delivery failed');
     return NextResponse.json(
       { success: true, messageId: data.id },
       { status: 200 }
@@ -102,7 +101,7 @@ export async function POST(request) {
     return NextResponse.json(
       { 
         error: 'Failed to send email', 
-        details: error.message 
+         
       },
       { status: 500 }
     );

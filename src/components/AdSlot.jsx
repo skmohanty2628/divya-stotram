@@ -8,7 +8,7 @@ export default function AdSlot({ slot, format = 'auto', className = '' }) {
   const ref = useRef(null);
   const enabled =
     process.env.NEXT_PUBLIC_ADS_ENABLED === 'true' &&
-    !!process.env.NEXT_PUBLIC_ADSENSE_CLIENT &&
+    /^ca-pub-\d{16}$/.test(process.env.NEXT_PUBLIC_ADSENSE_CLIENT || '') &&
     process.env.NEXT_PUBLIC_ADSENSE_CLIENT !== 'ca-pub-your-id-here' &&
     !!slot;
 

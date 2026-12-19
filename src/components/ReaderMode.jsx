@@ -138,11 +138,12 @@ function Reader({ title, verses, onClose }) {
       <div ref={scroller} onScroll={onScroll} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-8 sm:px-8">
         <div className="mx-auto max-w-2xl">
           {verses.map((v, i) => {
-            const { verseText, meaningText } = getVerseDisplayText(v, lang);
+            const { verseText, meaningText: local } = getVerseDisplayText(v, lang);
+            const meaningText = local || (v.meaning?.en ? 'English · ' + v.meaning.en : '');
             return (
               <article key={v.id || i} className="mb-12" style={{ borderBottom: i < verses.length - 1 ? `1px solid ${th.line}` : 'none', paddingBottom: i < verses.length - 1 ? '2.5rem' : 0 }}>
                 <p className="mb-3 text-center font-cinzel-reg text-[10px] uppercase tracking-[4px]" style={{ color: th.muted }}>
-                  {t.verse} {v.num || i + 1} / {verses.length}
+                  {t.verse} {i + 1} / {verses.length}
                 </p>
                 <div className="verse-text text-center" style={{ color: th.fg, fontSize: `${1.45 * SIZES[size]}rem` }}>{verseText}</div>
                 {showMeaning && meaningText ? (

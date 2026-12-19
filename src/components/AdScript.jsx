@@ -7,7 +7,8 @@ const NO_ADS = ['/about', '/contact', '/privacy-policy', '/terms', '/disclaimer'
 
 export default function AdScript({ client }) {
   const pathname = usePathname() || '/';
-  if (!client || client === 'ca-pub-your-id-here') return null;
+  if (process.env.NEXT_PUBLIC_ADS_ENABLED !== 'true' || !/^ca-pub-\d{16}$/.test(client || '')) return null;
+  if (pathname.endsWith('/odia') || pathname === '/odia-stotras') return null;
   if (NO_ADS.some((p) => pathname === p || pathname.startsWith(p + '/'))) return null;
   return (
     <Script

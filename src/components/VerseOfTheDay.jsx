@@ -13,10 +13,10 @@ const LABEL = {
 };
 
 // A short card on the home page: one verse a day, the same for everyone, in the reader's chosen language.
-export default function VerseOfTheDay() {
+export default function VerseOfTheDay({ initialVerse = null }) {
   const { lang } = useLang();
   const t = LABEL[lang] || LABEL.en;
-  const [data, setData] = useState(null);
+  const [data, setData] = useState(initialVerse);
   const [failed, setFailed] = useState(false);
   const [copied, setCopied] = useState(false);
 

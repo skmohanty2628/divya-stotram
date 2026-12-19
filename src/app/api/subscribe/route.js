@@ -1,4 +1,4 @@
-import { Resend } from 'resend';
+import { Resend } from '@/lib/resendClient';
 import { clientIp, rateLimit } from '@/lib/rateLimit';
 import { SITE_URL, EMAIL_FROM, REPLY_TO, unsubscribeUrl, unsubscribeHeaders, sidFor } from '@/lib/emailTokens';
 

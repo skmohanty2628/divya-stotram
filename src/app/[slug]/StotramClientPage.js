@@ -178,8 +178,17 @@ function StotramContent({ meta, verseData, top, children, htmlLang }) {
         className="mt-8 scroll-mt-24 rounded-2xl border border-[#c9922a]/20 bg-white p-4 shadow-sm sm:p-8"
       >
         <h2 className="mb-5 font-cinzel text-xl font-bold text-[#8b1a00] sm:text-2xl">
-          {meta.title?.en}: Verses with meaning
+          {meta.title?.[lang]} · {{ en: 'Verses with meaning', hi: 'अर्थ सहित पाठ', od: 'ଅର୍ଥ ସହିତ ପାଠ', te: 'అర్థంతో పాఠం' }[lang]}
         </h2>
+        {meta.slug === 'vishnu-sahasranamam' && (
+          <nav aria-label="Vishnu Sahasranamam" className="mb-6 flex flex-wrap gap-4 text-[#8b1a00] underline">
+            {[
+              [1, { en: 'Opening prayers', hi: 'प्रारंभिक प्रार्थना', od: 'ପ୍ରାରମ୍ଭିକ ପ୍ରାର୍ଥନା', te: 'ప్రారంభ ప్రార్థనలు' }],
+              [30, { en: 'Thousand names', hi: 'सहस्रनाम', od: 'ସହସ୍ରନାମ', te: 'సహస్రనామం' }],
+              [138, { en: 'Closing prayers', hi: 'समापन प्रार्थना', od: 'ସମାପନ ପ୍ରାର୍ଥନା', te: 'ముగింపు ప్రార్థనలు' }],
+            ].map(([start, label]) => <a key={start} href={`#verse-${start}`}>{label[lang]} ({start}–{start === 1 ? 29 : start === 30 ? 137 : 170})</a>)}
+          </nav>
+        )}
         {verses.length ? (
           <div className="flex flex-col gap-5">
             {verses.map((verse, i) => (

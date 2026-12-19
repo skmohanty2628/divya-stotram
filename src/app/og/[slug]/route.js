@@ -4,12 +4,7 @@ import { GUIDES, getGuideBySlug } from '@/data/guides';
 
 // Share card (1200x630) for WhatsApp, Facebook and X links. Built per page from the page title only.
 // The built-in font has no Devanagari, Odia or Telugu glyphs, so the card uses the English title.
-export const runtime = 'nodejs';
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return [...STOTRAMS_INDEX.map((s) => ({ slug: s.slug })), ...GUIDES.map((g) => ({ slug: g.slug }))];
-}
+export const runtime = 'edge';
 
 function pick(slug) {
   const s = STOTRAMS_INDEX.find((x) => x.slug === slug);

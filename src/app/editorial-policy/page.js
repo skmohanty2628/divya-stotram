@@ -65,7 +65,7 @@ const SECTIONS = [
   {
     h: 'Corrections and updates',
     p: [
-      `We update pages when we find errors or learn something better, and each guide shows the date it was last reviewed. To report a mistake in a text, translation or explanation, email ${CONTACT_EMAIL} or use the contact form. We acknowledge corrections and fix verified errors promptly.`,
+      `We update pages when we find errors or learn something better, and we show an update date when we have a recorded edit for that page. To report a mistake in a text, translation or explanation, email ${CONTACT_EMAIL} or use the contact form. We acknowledge corrections and fix verified errors promptly.`,
       `This policy was last reviewed on ${CONTENT_UPDATED}.`,
     ],
   },

@@ -6,6 +6,7 @@ import { GUIDES } from '@/data/guides';
 export const metadata = {
   title: 'Search stotrams and guides',
   description: 'Search every stotram, mantra and prayer guide on Divya Stotram.',
+  alternates: { canonical: '/search' },
   robots: { index: false, follow: true },
 };
 

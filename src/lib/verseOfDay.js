@@ -55,7 +55,7 @@ export function verseOfTheDay(lang = 'en', now = new Date()) {
     date: istDateString(now),
     slug: pick.slug,
     title: meta?.title?.[lang] || meta?.title?.en || pick.slug,
-    num: verse.num || pick.index + 1,
+    num: pick.index + 1,
     total: pick.total,
     verseText,
     meaningText,

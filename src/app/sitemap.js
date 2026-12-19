@@ -8,7 +8,7 @@ export default function sitemap() {
   const dateFor = (slug) => new Date((slug && LASTMOD[slug]) || CONTENT_UPDATED);
   const entry = (url, changeFrequency, priority, slug) => ({
     url,
-    lastModified: dateFor(slug),
+    lastModified: slug && !LASTMOD[slug] ? undefined : dateFor(slug),
     changeFrequency,
     priority,
   });
@@ -37,7 +37,7 @@ export default function sitemap() {
     LANGS.map((l) => ({
       ...entry(stotramUrl(s.slug, l.code), 'monthly', l.code === 'en' ? 0.9 : 0.7, s.slug),
       // Hindi, Odia and Telugu page text was rewritten on CONTENT_UPDATED.
-      ...(l.code !== 'en' ? { lastModified: new Date(CONTENT_UPDATED) } : {}),
+      ...(l.code !== 'en' && s.slug !== 'vishnu-sahasranamam' ? { lastModified: new Date(CONTENT_UPDATED) } : {}),
       alternates: {
         languages: Object.fromEntries(LANGS.map((x) => [x.hreflang, stotramUrl(s.slug, x.code)])),
       },

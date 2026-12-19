@@ -1,10 +1,13 @@
+import Reference from './Reference';
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
+import AdScript from '@/components/AdScript';
 import SiteShell from '@/components/SiteShell';
 import AdSlot from '@/components/AdSlot';
 import { FaqList, Prose, Card } from '@/components/StotramSections';
 import { SubscribeInline } from '@/components/SubscribeWidget';
-import { GUIDES, GUIDES_UPDATED, getGuideBySlug, guideReadMinutes } from '@/data/guides';
+import { LASTMOD } from '@/lib/lastmod';
+import { GUIDES, getGuideBySlug, guideReadMinutes } from '@/data/guides';
 import { STOTRAMS_INDEX } from '@/data/stotrams-index';
 import { SITE_URL, SITE_NAME } from '@/lib/site';
 import FestivalCountdown from '@/components/FestivalCountdown';
@@ -66,8 +69,7 @@ export default function GuidePageView({ slug }) {
     url,
     image: `${SITE_URL}/og/${guide.slug}`,
     inLanguage: 'en',
-    datePublished: '2026-04-08',
-    dateModified: GUIDES_UPDATED,
+    dateModified: LASTMOD[guide.slug],
     author: { '@type': 'Person', name: 'Subham Mohanty', url: `${SITE_URL}/about` },
     publisher: {
       '@type': 'Organization',
@@ -98,6 +100,7 @@ export default function GuidePageView({ slug }) {
 
   return (
     <SiteShell>
+      <AdScript client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT} />
       <GuideEffect slug={guide.slug} category={guide.category} />
       <JsonLd data={article} />
       <JsonLd data={breadcrumb} />
@@ -121,7 +124,7 @@ export default function GuidePageView({ slug }) {
           <h1 className="font-cinzel text-3xl font-bold leading-tight text-[#8b1a00] md:text-5xl">{guide.h1}</h1>
           <p className="mt-5 font-garamond text-xl leading-relaxed text-[#3d1a00]/85">{guide.intro}</p>
           <p className="mt-5 font-cinzel-reg text-[10px] uppercase tracking-[2px] text-[#3d1a00]/50">
-            By Subham Mohanty, Divya Stotram · Updated {GUIDES_UPDATED} · {mins} min read ·{' '}
+            By Subham Mohanty, Divya Stotram {LASTMOD[guide.slug] && <span>· Updated {LASTMOD[guide.slug]} </span>}· {mins} min read ·{' '}
             <Link href="/editorial-policy" className="underline decoration-[#c9922a]/50">How we write</Link>
           </p>
           <div className="mt-5">
@@ -204,7 +207,7 @@ export default function GuidePageView({ slug }) {
           <Card title="Sources and further reading" tone="cream">
             <ul className="list-disc space-y-1 pl-5 font-garamond text-base text-[#3d1a00]/80">
               {guide.sources.map((s) => (
-                <li key={s}>{s}</li>
+                <Reference key={s} text={s} />
               ))}
             </ul>
             <p className="mt-3 font-garamond text-sm text-[#3d1a00]/60">

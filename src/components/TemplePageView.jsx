@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import SiteShell from '@/components/SiteShell';
-import AdSlot from '@/components/AdSlot';
 import { FaqList, Prose, Card } from '@/components/StotramSections';
 import { SubscribeInline } from '@/components/SubscribeWidget';
 import PhotoCarousel from '@/components/PhotoCarousel';
@@ -185,7 +184,6 @@ export default function TemplePageView({ slug }) {
                 <SectionPhotos photos={s.photos} />
                 <Prose>{s.blocks.map((b, j) => <Block key={j} b={b} />)}</Prose>
               </section>
-              {i === 1 && <AdSlot slot={process.env.NEXT_PUBLIC_AD_SLOT_IN_ARTICLE} />}
               {i === Math.floor(t.sections.length / 2) && <SubscribeInline variant="compact" />}
               {s.h.startsWith('How to reach') && (
                 <TravelBox place={t.travel.place} officialLink={t.travel.official} extra={t.travel.extra} />

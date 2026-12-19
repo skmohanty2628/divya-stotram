@@ -1,3 +1,4 @@
+import { LASTMOD } from '@/lib/lastmod';
 import JsonLd from '@/components/JsonLd';
 import StotramClientPage from '@/app/[slug]/StotramClientPage';
 import { StotramTop, StotramBody } from '@/components/StotramSections';
@@ -28,8 +29,7 @@ export default function StotramPageView({ slug, langCode = 'en' }) {
     url,
     inLanguage: lang.hreflang,
     image: `${SITE_URL}/og/${slug}`,
-    datePublished: '2026-04-08',
-    dateModified: CONTENT_UPDATED,
+    dateModified: intro && slug !== 'vishnu-sahasranamam' ? CONTENT_UPDATED : LASTMOD[slug],
     author: { '@type': 'Person', name: 'Subham Mohanty', url: `${SITE_URL}/about` },
     publisher: {
       '@type': 'Organization',

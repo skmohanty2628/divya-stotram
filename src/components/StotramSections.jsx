@@ -1,5 +1,6 @@
+import Reference from './Reference';
 import Link from 'next/link';
-import AdSlot from '@/components/AdSlot';
+import { LASTMOD } from '@/lib/lastmod';
 import { CONTENT_UPDATED } from '@/lib/site';
 
 export function Card({ id, title, children, tone = 'white' }) {
@@ -43,10 +44,10 @@ export function FaqList({ faqs }) {
   );
 }
 
-export function ByLine() {
+export function ByLine({ updated }) {
   return (
     <p className="font-cinzel-reg text-[10px] uppercase tracking-[2px] text-[#3d1a00]/50">
-      By Subham Mohanty · Last reviewed {CONTENT_UPDATED} ·{' '}
+      By Subham Mohanty {updated && <span>· Updated {updated} </span>}·{' '}
       <Link href="/editorial-policy" className="underline decoration-[#c9922a]/50 hover:text-[#8b1a00]">
         How we write
       </Link>
@@ -101,7 +102,7 @@ export function StotramTop({ meta, content, langCode = 'en', intro = null }) {
     return (
       <>
         <div className="mb-3">
-          <ByLine />
+          <ByLine updated={intro && meta.slug !== 'vishnu-sahasranamam' ? CONTENT_UPDATED : LASTMOD[meta.slug]} />
         </div>
         <Card title={nativeTitle}>
           <Prose>
@@ -142,7 +143,7 @@ export function StotramTop({ meta, content, langCode = 'en', intro = null }) {
   return (
     <>
       <div className="mb-3">
-        <ByLine />
+        <ByLine updated={intro && meta.slug !== 'vishnu-sahasranamam' ? CONTENT_UPDATED : LASTMOD[meta.slug]} />
       </div>
 
       {nativeTitle && nativeDesc && (
@@ -163,6 +164,33 @@ export function StotramTop({ meta, content, langCode = 'en', intro = null }) {
         </Prose>
       </Card>
 
+      {meta.slug === 'hanuman-chalisa' && (
+        <Card title="Why there are 43 entries in a prayer of 40 verses" tone="cream">
+          <Prose>
+            <p>The count begins with “Jai Hanuman gyan gun sagar” in <a href="#verse-3">entry 3</a>.
+            The first two couplets prepare the speaker to pray. Notice the change in voice.
+            First the speaker asks for strength and clear understanding, then turns to praise Hanuman.
+            The forty chaupais run through <a href="#verse-42">entry 42</a>.
+            The final couplet asks Hanuman to dwell in the heart.</p>
+          </Prose>
+        </Card>
+      )}
+      {meta.slug === 'shuklambaradharam-mantra' && (
+        <Card title="The same verse in a longer prayer">
+          <Prose><p>Compare these lines with the <Link href="/vishnu-sahasranamam#verse-1">opening of the Vishnu Sahasranamam</Link>.
+          Here the request to quiet obstacles stands alone. In the longer recitation it prepares the reader
+          for the dialogue between Yudhishthira and Bhishma, before the thousand names begin.</p></Prose>
+        </Card>
+      )}
+      {meta.slug === 'vishnu-sahasranamam' && (
+        <Card title="Where the thousand names begin">
+          <Prose><p>The first 29 entries introduce the prayer and its meditation. The name sequence begins with
+          <a href="#verse-30"> Vishvam in entry 30</a>. Count the names within each line, since one verse can hold
+          several names. The 108 entries in this central section include its closing verse.
+          <a href="#verse-138"> Entry 138</a> turns to the traditional fruits of recitation and the final prayers.</p>
+          <p><a href="https://sanskritdocuments.org/doc_vishhnu/vsahasranew.html">Compare the Sanskrit edition</a></p></Prose>
+        </Card>
+      )}
       {!!quick.length && (
         <Card title="Quick facts" tone="cream">
           <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
@@ -208,7 +236,6 @@ export function StotramBody({ meta, content, guides, langCode = 'en', intro = nu
   if (L) {
     return (
       <>
-        <AdSlot slot={process.env.NEXT_PUBLIC_AD_SLOT_IN_ARTICLE} />
         {intro.bestTime && (
           <Card id="when" title={L.when}>
             <Prose>
@@ -237,7 +264,6 @@ export function StotramBody({ meta, content, guides, langCode = 'en', intro = nu
   }
   return (
     <>
-      <AdSlot slot={process.env.NEXT_PUBLIC_AD_SLOT_IN_ARTICLE} />
 
       {article?.sections?.map((s, i) => (
         <Card key={s.h} id={i === 0 ? 'background' : undefined} title={s.h}>
@@ -297,7 +323,7 @@ export function StotramBody({ meta, content, guides, langCode = 'en', intro = nu
         <Card title="Sources and further reading" tone="cream">
           <ul className="list-disc space-y-1 pl-5 font-garamond text-base text-[#3d1a00]/80">
             {article.sources.map((s) => (
-              <li key={s}>{s}</li>
+              <Reference key={s} text={s} />
             ))}
           </ul>
           <p className="mt-3 font-garamond text-sm text-[#3d1a00]/60">

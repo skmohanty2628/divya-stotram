@@ -54,7 +54,7 @@ function Hero() {
         </h1>
         <p className="mx-auto mt-5 max-w-2xl font-garamond text-xl leading-relaxed text-[#3d1a00]/80">
           Read, understand and chant {STOTRAMS_INDEX.length} sacred stotrams in English, Hindi, Odia and Telugu, with
-          transliteration, plain-language meaning, background articles and audio.
+          plain-language meanings. The English editions include transliteration and background notes. Selected prayers also have audio.
         </p>
         <form action="/search" method="get" role="search" className="mx-auto mt-7 flex max-w-xl gap-2">
           <label htmlFor="home-q" className="sr-only">Search stotrams and guides</label>
@@ -212,13 +212,13 @@ function Languages() {
   );
 }
 
-export default function HomePageClient({ featuredGuides = [], guideCount = 0 }) {
+export default function HomePageClient({ initialVerse, featuredGuides = [], guideCount = 0 }) {
   return (
     <LangProvider>
       <div className="min-h-screen bg-[#fdf6e3]">
         <Navbar />
         <Hero />
-        <VerseOfTheDay />
+        <VerseOfTheDay initialVerse={initialVerse} />
         <StotramGrid />
         <Languages />
         <UpcomingFestivals />

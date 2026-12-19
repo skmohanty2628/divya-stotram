@@ -90,7 +90,7 @@ export const STOTRAMS_INDEX = [
     color: 'from-purple-950 to-violet-950',
     accent: '#9b59b6',
     youtubeId: '0tubv1OKDjg',
-    verseCount: 108,
+    verseCount: 170,
     language: 'Sanskrit',
     featured: true,
   },

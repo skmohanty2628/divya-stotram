@@ -1,4 +1,4 @@
-import { Resend } from 'resend';
+import { Resend } from '@/lib/resendClient';
 import { SITE_URL, EMAIL_FROM, REPLY_TO, unsubscribeUrl, unsubscribeHeaders, sidFor } from '@/lib/emailTokens';
 import { FESTIVAL_DATES } from '@/data/festival-dates';
 import { GUIDES_LEARN } from '@/data/guides-learn';
